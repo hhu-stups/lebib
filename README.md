@@ -37,6 +37,18 @@ E.g. a filter to for a specific author could look like this
                  (.contains (lower-case s) (name author))) (:author v))) db))
 ```
 
+## Styling
+
+The generated HTML is styled by [resources/lebib.css](resources/lebib.css). All
+rules are scoped below the `.lebib` wrapper class, so the snippets can be
+embedded into the TYPO3 pages of the HHU without clashing with the site theme.
+The stylesheet is inlined into every generated file and additionally written to
+`lebib.css` in the output directory, so it can also be included globally.
+
+Each entry shows a small type badge (Journal, Conference, Workshop, ...).
+Contributions to workshops and seminars are detected from their `booktitle`;
+to set the badge explicitly, add e.g. `STUPSTYPE = {Workshop}` to the entry.
+
 ## Mapping names to URLs
 
 Author names can be associated with a URL which are used to add a link to the

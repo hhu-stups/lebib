@@ -1,0 +1,132 @@
+/* LeBib publication list.
+ * Everything is scoped below .lebib so the snippet can be embedded into the
+ * TYPO3 site of the HHU (or any other page) without leaking styles.
+ * Colours follow the HHU corporate design (HHU-Blau #006ab3, Dunkelblau #003863). */
+.lebib {
+  --lb-accent: #006ab3;
+  --lb-accent-dark: #003863;
+  --lb-accent-soft: #e8f1f9;
+  --lb-text: #3d3d43;
+  --lb-muted: #6b6f76;
+  --lb-border: #e1e6eb;
+  --lb-bg-hover: #f6f9fc;
+  --lb-radius: 6px;
+  color: var(--lb-text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.lebib *, .lebib *::before, .lebib *::after { box-sizing: border-box; }
+
+/* Undo list markers and link icons the surrounding theme adds. */
+.lebib ul, .lebib ol { list-style: none !important; margin: 0 !important; padding: 0 !important; }
+.lebib li { margin: 0; padding: 0; }
+.lebib li::before, .lebib li::marker,
+.lebib a::before, .lebib a::after { content: none !important; display: none !important; }
+
+.lebib a { color: var(--lb-accent); text-decoration: none; }
+.lebib a:hover, .lebib a:focus-visible { color: var(--lb-accent-dark); text-decoration: underline; }
+.lebib a:focus-visible, .lebib summary:focus-visible { outline: 2px solid var(--lb-accent); outline-offset: 2px; }
+
+/* Year navigation */
+.lebib-years {
+  display: flex; flex-wrap: wrap; gap: .375rem;
+  margin: 0 0 2rem; padding: 0 0 1.25rem;
+  border-bottom: 1px solid var(--lb-border);
+}
+.lebib-years a {
+  display: inline-block; padding: .2rem .7rem;
+  border: 1px solid var(--lb-border); border-radius: 999px;
+  background: #fff; color: var(--lb-text);
+  font-size: .875rem; font-variant-numeric: tabular-nums; line-height: 1.5;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.lebib-years a:hover, .lebib-years a:focus-visible {
+  background: var(--lb-accent); border-color: var(--lb-accent); color: #fff; text-decoration: none;
+}
+
+/* Year sections */
+.lebib-year { margin: 0 0 2.5rem; scroll-margin-top: 1.5rem; }
+.lebib-year-title {
+  display: flex; align-items: baseline; gap: .75rem;
+  margin: 0 0 .75rem !important; padding: 0 0 .5rem;
+  border-bottom: 2px solid var(--lb-accent);
+  color: var(--lb-accent-dark); font-size: 1.5rem; font-weight: 700; line-height: 1.2;
+}
+.lebib-count { color: var(--lb-muted); font-size: .875rem; font-weight: 400; }
+
+/* Entries */
+.lebib .lebib-entry {
+  position: relative;
+  padding: 1rem 1rem 1rem 1.125rem;
+  border-bottom: 1px solid var(--lb-border);
+  border-left: 3px solid transparent;
+  scroll-margin-top: 1.5rem;
+  transition: background-color .15s, border-color .15s;
+}
+.lebib .lebib-entry:hover { background: var(--lb-bg-hover); border-left-color: var(--lb-accent); }
+.lebib .lebib-entry:target { background: var(--lb-accent-soft); border-left-color: var(--lb-accent); }
+
+.lebib-type {
+  display: inline-block; margin: 0 0 .35rem; padding: .05rem .5rem;
+  border-radius: 3px; background: var(--lb-accent-soft); color: var(--lb-accent-dark);
+  font-size: .7rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; line-height: 1.6;
+}
+.lebib-title {
+  margin: 0 0 .25rem !important; padding: 0;
+  color: var(--lb-text); font-size: 1.0625rem; font-weight: 600; line-height: 1.35;
+}
+.lebib-authors { margin: 0 0 .2rem; font-size: .9375rem; }
+.lebib-authors a { font-weight: 600; }
+.lebib-venue { margin: 0; color: var(--lb-muted); font-size: .875rem; font-style: italic; }
+
+/* Actions */
+.lebib-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .65rem 0 0; }
+.lebib-btn {
+  display: inline-flex; align-items: center; gap: .3rem;
+  padding: .15rem .6rem; border: 1px solid var(--lb-accent); border-radius: var(--lb-radius);
+  background: #fff; color: var(--lb-accent) !important;
+  font-size: .8125rem; font-weight: 600; line-height: 1.5; white-space: nowrap;
+  transition: background-color .15s, color .15s;
+}
+.lebib-btn:hover, .lebib-btn:focus-visible { background: var(--lb-accent); color: #fff !important; text-decoration: none !important; }
+.lebib-btn-primary { background: var(--lb-accent); color: #fff !important; }
+.lebib-btn-primary:hover, .lebib-btn-primary:focus-visible { background: var(--lb-accent-dark); border-color: var(--lb-accent-dark); }
+.lebib-btn svg { width: .85em; height: .85em; flex: none; }
+
+/* Abstract */
+.lebib-abstract { margin: 0; }
+.lebib-abstract[open] { flex-basis: 100%; }
+.lebib-abstract summary {
+  display: inline-flex; align-items: center; gap: .3rem; cursor: pointer; list-style: none;
+  padding: .15rem .6rem; border: 1px solid var(--lb-border); border-radius: var(--lb-radius);
+  color: var(--lb-text); font-size: .8125rem; font-weight: 600; line-height: 1.5;
+}
+.lebib-abstract summary::-webkit-details-marker { display: none; }
+.lebib-abstract summary::after { content: "\25BE"; font-size: .75em; transition: transform .15s; }
+.lebib-abstract[open] summary::after { transform: rotate(180deg); }
+.lebib-abstract summary:hover { border-color: var(--lb-accent); color: var(--lb-accent); }
+.lebib-abstract-text {
+  margin: .6rem 0 0; padding: .75rem 1rem;
+  border-left: 3px solid var(--lb-border); background: #fafbfc;
+  font-size: .9rem; line-height: 1.6;
+}
+
+/* Required notice of some publishers (e.g. Springer) for self-archived versions */
+.lebib-notice { margin: .5rem 0 0; color: var(--lb-muted); font-size: .8rem; }
+.lebib-notice a { word-break: break-all; }
+
+@media (max-width: 575.98px) {
+  .lebib-years { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: .75rem; }
+  .lebib-years a { flex: none; }
+  .lebib .lebib-entry { padding: .85rem .5rem .85rem .75rem; }
+  .lebib-year-title { font-size: 1.3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lebib * { transition: none !important; }
+}
+
+@media print {
+  .lebib-years, .lebib-actions { display: none !important; }
+  .lebib .lebib-entry { break-inside: avoid; border: 0; padding: .4rem 0; }
+}
