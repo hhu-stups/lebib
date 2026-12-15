@@ -7,7 +7,7 @@ AUTHORS = ["leuschel", "bendisposto", "schneider", "dobrikov",
            "plagge", "rigo", "samia", "spermann", "weigelt",
            "wiegard", "schmidt", "rutenkolk", "dunkelau", "gruteser", "vu"]
 
-KEYWORDS = ["advance", "prob", "pyb", "tla"]
+KEYWORDS = ["abschlussarbeit", "advance", "prob", "pyb", "tla"]
 
 TEAM = "https://www.cs.hhu.de/lehrstuehle-und-arbeitsgruppen/softwaretechnik-und-programmiersprachen/unser-team/team/"
 
