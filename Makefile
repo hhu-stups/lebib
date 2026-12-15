@@ -1,10 +1,6 @@
-default: input.bib
-	lein run -- $< out/
+default:
+	python3 -m lebib stups.bib out/
 
 .PHONY: snippets
-snippets: input.bib
-	mkdir -p out
-	lein run -- --mode snippet $< out/
-
-input.bib: stups.bib
-	biber --tool --output-encoding=UTF-8 --output-file=$@ $<
+snippets:
+	python3 -m lebib --mode snippet stups.bib out/

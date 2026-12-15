@@ -1,11 +1,9 @@
 Build:
   stage: build
-  image: debian:12-slim
+  image: python:3.12-slim
   before_script:
-    - apt-get update
-    - apt-get install --yes --no-install-recommends leiningen
-    - mkdir out
-  script: lein run -- --mode snippet stups.bib out/
+    - pip install -r requirements.txt
+  script: python -m lebib --mode snippet stups.bib out/
   artifacts:
     paths:
       - out/

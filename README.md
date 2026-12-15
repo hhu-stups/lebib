@@ -3,39 +3,21 @@
 ## Usage
 
 ```console
-$ lein run -- -h
-LeBib: bibtex to HTML transformer.
-
-Usage: lebib [options] bib-file output-dir
-
-Options:
-  -m, --mode MODE  :snippet  Output mode: 'full' for HTML Document or 'snippet' for a fragment.
-  -h, --help
+$ pip install -r requirements.txt
+$ python -m lebib -h
+usage: python -m lebib [-h] [-m {full,snippet}] [-nt] bibfile output_dir
 ```
 
-## Notes
+## Lists
 
-Load a database with `(parse "filename.bib")`
+A list is generated for all publications, for each year and for each author
+and keyword in [settings.py](lebib/settings.py).
 
-Transform to clojure datastructures using `(bib->clj db)`
+## BibTeX
 
-Generate html with `(render-page entries)` where entries is a clojure collection of entries
-
-## Filters
-
-Filters can be defined in [filters.clj](src/lebib/filters.clj) and generate
-different views of the input BibTex file. Filters can be used to generate a
-list of publications for a specific year, keyword, author etc.
-
-E.g. a filter to for a specific author could look like this
-
-```clojure
-(fn [db author]
-   (filter (fn [[_ v]]
-             (some
-               (fn [s]
-                 (.contains (lower-case s) (name author))) (:author v))) db))
-```
+All fields are LaTeX, except `url`, `doi` and `doiurl`. Paragraphs of an
+abstract are separated by a blank line. The number of pages of a whole work
+goes into `pagetotal`.
 
 ## Styling
 
@@ -52,10 +34,8 @@ to set the badge explicitly, add e.g. `STUPSTYPE = {Workshop}` to the entry.
 ## Mapping names to URLs
 
 Author names can be associated with a URL which are used to add a link to the
-names in the generated HTML. The name to URL map is defined in [maps.clj](src/lebib/maps.clj).
+names in the generated HTML. The name to URL map is defined in [settings.py](lebib/settings.py).
 
 ## Dependencies
 
-Uses jbibtex to process to bibtex files.
-
-For a list of all dependencies see [project.clj](project.clj)
+See [requirements.txt](requirements.txt).
