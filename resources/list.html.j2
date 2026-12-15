@@ -30,6 +30,7 @@
         {% if e.doi %}<a class="lebib-btn" href="{{ e.doi }}" target="_blank" rel="noopener">{{ link_icon }}DOI</a>{% endif %}
         {% if e.url %}<a class="lebib-btn" href="{{ e.url }}" target="_blank" rel="noopener">{{ link_icon }}Link</a>{% endif %}
         {% if e.abstract %}<details class="lebib-abstract"><summary>Abstract</summary><div class="lebib-abstract-text">{{ e.abstract }}</div></details>{% endif %}
+        <details class="lebib-abstract"><summary>BibTeX</summary><pre class="lebib-abstract-text">{{ e.bibtex }}</pre></details>
       </div>
       {% if e.doiurl %}
       <div class="lebib-notice">The final authenticated version is available online at <a href="{{ e.doiurl }}">{{ e.doiurl }}</a>.</div>

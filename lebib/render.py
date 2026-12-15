@@ -33,4 +33,5 @@ def _show(entry, pdfs):
         "url": entry.get("url"),
         "abstract": entry["abstract"],
         "doiurl": entry.get("doiurl"),
+        "bibtex": entry["bibtex"],
     }

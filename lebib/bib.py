@@ -1,8 +1,10 @@
 import logging
 
 import bibtexparser
+from bibtexparser.library import Library
 from bibtexparser.middlewares import NormalizeFieldKeys
 from bibtexparser.middlewares.names import parse_single_name_into_parts, split_multiple_persons_names
+from bibtexparser.model import Entry
 from pylatexenc.latex2text import LatexNodes2Text
 
 # As in biblatex, these fields are not LaTeX.
@@ -33,8 +35,15 @@ def normalize(raw):
         year=int(entry["year"]) if entry.get("year", "").isdigit() else None,
         abstract=_paragraphs(fields.get("abstract", "")),
         stupskeywords=[k.strip().lower() for k in entry.get("stupskeywords", "").split(",")],
+        bibtex=_bibtex(raw),
     )
     return entry
+
+
+def _bibtex(raw):
+    """The entry as BibTeX, without the abstract and the STUPS* fields."""
+    fields = [f for f in raw.fields if f.key != "abstract" and not f.key.startswith("stups")]
+    return bibtexparser.write_string(Library([Entry(raw.entry_type, raw.key, fields)])).strip()
 
 
 def _text(value):
