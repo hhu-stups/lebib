@@ -1,6 +1,7 @@
 {% set pdf_icon = '<svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M4 1h5l4 4v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm4.5 1.5V6H12zM5 9v1h6V9zm0 2v1h6v-1z"/></svg>' | safe %}
 {# TYPO3 removes all line breaks when it embeds the snippets, so line breaks in the text are written as <br>. #}
 {% set br = '<br>' | safe %}
+{% set copy_icon = '<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><g class="lebib-copy-icon"><rect x="5.5" y="5.5" width="9" height="9" rx="1.5"/><path d="M10.5 5.5V3A1.5 1.5 0 0 0 9 1.5H3A1.5 1.5 0 0 0 1.5 3v6A1.5 1.5 0 0 0 3 10.5h2.5"/></g><path class="lebib-check-icon" d="M3 8.5 6.5 12 13 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' | safe %}
 {% set link_icon = '<svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M9 2h5v5h-1.5V4.6L7.3 9.8 6.2 8.7l5.2-5.2H9zM3 4h4v1.5H4.5v6h6V9H12v4H3z"/></svg>' | safe %}
 <div class="lebib">
 <style>
@@ -28,7 +29,7 @@
         {% if e.doi %}<a class="lebib-btn" href="{{ e.doi }}" target="_blank" rel="noopener">{{ link_icon }}DOI</a>{% endif %}
         {% if e.url %}<a class="lebib-btn" href="{{ e.url }}" target="_blank" rel="noopener">{{ link_icon }}Link</a>{% endif %}
         {% if e.abstract %}<details class="lebib-abstract"><summary>Abstract</summary><div class="lebib-abstract-text">{{ e.abstract | replace("\n", br) }}</div></details>{% endif %}
-        <details class="lebib-abstract"><summary>BibTeX</summary><pre class="lebib-abstract-text">{{ e.bibtex | replace("\n", br) }}</pre></details>
+        <details class="lebib-abstract"><summary>BibTeX</summary><div class="lebib-bibtex"><pre class="lebib-abstract-text">{{ e.bibtex | replace("\n", br) }}</pre><button type="button" class="lebib-copy" title="Copy BibTeX" aria-label="Copy BibTeX" onclick="var b = this; navigator.clipboard.writeText(b.previousElementSibling.innerText).then(function () { b.classList.add('lebib-copied'); setTimeout(function () { b.classList.remove('lebib-copied') }, 1500) })">{{ copy_icon }}</button></div></details>
       </div>
       {% if e.doiurl %}
       <div class="lebib-notice">The final authenticated version is available online at <a href="{{ e.doiurl }}">{{ e.doiurl }}</a>.</div>

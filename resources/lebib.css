@@ -25,7 +25,7 @@
 
 .lebib a { color: var(--lb-accent); text-decoration: none; }
 .lebib a:hover, .lebib a:focus-visible { color: var(--lb-accent-dark); text-decoration: underline; }
-.lebib a:focus-visible, .lebib summary:focus-visible { outline: 2px solid var(--lb-accent); outline-offset: 2px; }
+.lebib a:focus-visible, .lebib summary:focus-visible, .lebib button:focus-visible { outline: 2px solid var(--lb-accent); outline-offset: 2px; }
 
 /* Year navigation */
 .lebib-years {
@@ -98,6 +98,10 @@
 .lebib-abstract::details-content { order: 1; flex-basis: 100%; min-width: 0; }
 .lebib-abstract:not([open])::details-content { display: none; }
 pre.lebib-abstract-text { overflow-x: auto; white-space: pre; font-size: .8rem; }
+.lebib-bibtex { position: relative; }
+.lebib-copy { position: absolute; right: .4rem; bottom: .4rem; padding: .25rem; border: 0; background: none; color: var(--lb-muted); opacity: .5; cursor: pointer; line-height: 0; transition: opacity .15s, color .15s; }
+.lebib-copy:hover, .lebib-copy:focus-visible { opacity: 1; color: var(--lb-accent); }
+.lebib-copied .lebib-copy-icon, .lebib-copy:not(.lebib-copied) .lebib-check-icon { display: none; }
 .lebib-abstract summary {
   display: inline-flex; align-items: center; gap: .3rem; cursor: pointer; list-style: none;
   padding: .15rem .6rem; border: 1px solid var(--lb-border); border-radius: var(--lb-radius);
