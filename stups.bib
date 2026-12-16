@@ -4687,3 +4687,33 @@ Our hardware-in-the-loop technique enables interactive control of the external d
     keywords = {Event-B, refinement, prototype, simulation, visualization, validation obligations},
     abstract = {This article presents an Event-B model and an interactive GUI prototype for an air traffic control system called the arrival manager (AMAN). AMAN is a safety-critical interactive system designed for air traffic controllers to manage landings at an airport. The presented formal model consists of a human-machine interface comprising interactive and autonomous parts. Safety properties of the system were proven using the Rodin platform, while validation was carried out using the ProB tool. We turned the formal model into an executable AMAN prototype by combining interactive domain-specific visualizations and automatic simulation using the VisB and SimB components of ProB. We used validation obligations (VOs) to systematically validate the model’s and the prototype’s compliance with the requirements and uncovered some contradictions and ambiguities in the case study.}
 }
+
+@inproceedings{DBLP:conf/icfem/Leuschel26,
+  author       = {Michael Leuschel},
+  editor       = {Thai Son Hoang and
+                  {\'{E}}tienne Andr{\'{e}} and
+                  Qin Li},
+  title        = {Extending B, Event-B and ProB for Floats and Reals},
+  booktitle    = {Proceedings {ICFEM} 2026},
+  series       = {LNCS 17170},
+  pages        = {226--244},
+  publisher    = {Springer},
+  year         = {2026},
+  url          = {https://doi.org/10.1007/978-981-92-8044-5\_13},
+  doi          = {10.1007/978-981-92-8044-5\_13},
+  timestamp    = {Wed, 02 Dec 2026 13:32:52 +0100},
+  biburl       = {https://dblp.org/rec/conf/icfem/Leuschel26.bib},
+  bibsource    = {dblp computer science bibliography, https://dblp.org},
+  abstract = {The B formal method originally only supported integer arithmetic, which is sufficient for many railway applications.
+Still, reals and floating point numbers can be useful or even essential for many other applications.
+We thus present an extension of the ProB validation tool for reals and floating point numbers.
+The new ProB solver represents candidate solutions as intervals of floating point numbers.
+It can be used as an exact solver for 64-bit floating point numbers.
+This is useful to validate (and in principle verify)
+ safety critical controllers using floating point numbers.
+The ProB solver can also be used as an approximate solver for reals, useful to validate (but not verify) hybrid or real-time systems.
+We illustrate the new capabilities of ProB on a variety of case studies of hybrid systems.
+Validation has thereby uncovered several logical inconsistencies in published case studies.
+We also illustrate the usefulness for investigating properties of floating point numbers,
+ and for other applications like visualisation and simulation of formal models.}
+}
