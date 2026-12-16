@@ -4745,3 +4745,24 @@ The scheme of the paper has been implemented in SICStus Prolog, as an alternate 
 We evaluate the new backend on a series of benchmarks.
 Our paper highlights the usefulness of Prolog, for analysis, inference and transformation rules and ASP as a high-level interface to SAT solving.}
 }
+@inproceedings{leuschel:fm24,
+  author       = {Michael Leuschel},
+  title        = {{B2SAT}: A Bare-Metal Reduction of {B} to {SAT}},
+  booktitle    = {Proceedings {FM} 2024},
+  year         = {2024},
+  series       = {LNCS 14934},
+  pages        = {122--139},
+  publisher    = {Springer},
+  abstract = {We present a new SAT backend for the B-Method to enable new applications of formal methods.
+The new backend interleaves low-level SAT solving with high-level constraint solving.
+It provides a ``bare metal'' access to SAT solving, while
+ pre- and post-calculations can be done in the full B language, with
+ access to higher-order or even infinite data values. 
+The backend is integrated into ProB, not as a general purpose backend, but
+  as a dedicated backend
+  for solving hard constraint satisfaction and optimisation problems
+  on complex data.
+In the article we present the approach, its origin in the proof of Cook's theorem,
+ and  illustrate and evaluate it on a few novel applications of formal methods,
+ ranging from biology to railway applications.}
+}
