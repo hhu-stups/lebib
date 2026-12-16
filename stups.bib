@@ -4717,3 +4717,31 @@ Validation has thereby uncovered several logical inconsistencies in published ca
 We also illustrate the usefulness for investigating properties of floating point numbers,
  and for other applications like visualisation and simulation of formal models.}
 }
+
+@inproceedings{DBLP:conf/padl/Leuschel26,
+  author       = {Michael Leuschel},
+  editor       = {Nada Amin and
+                  Joaqu{\'{\i}}n Arias},
+  title        = {Using Prolog to Translate Set Theory and {B} to {SAT}},
+  booktitle    = {Proceedings {PADL} 2026},
+  series       = {LNCS 16401},
+  pages        = {143--160},
+  publisher    = {Springer},
+  year         = {2026},
+  url          = {https://doi.org/10.1007/978-3-032-15981-6\_9},
+  doi          = {10.1007/978-3-032-15981-6\_9},
+  timestamp    = {Mon, 27 Apr 2026 07:31:25 +0200},
+  biburl       = {https://dblp.org/rec/conf/padl/Leuschel25.bib},
+  bibsource    = {dblp computer science bibliography, https://dblp.org},
+  abstract = {Various approaches to solving set theory constraints exist, for example within verification tools for the TLA+ and B formal methods.
+In this paper we present a way to solve set theory constraints in general and B formulas in particular using SAT solvers,
+by using Prolog technology.
+First, a preliminary analysis uses CLP(FD) constraint solving to infer finite bounds for decision variables.
+Second, Prolog translation rules map constraints to answer set programming (ASP),
+ by encoding logical and set-theoretic operators as Horn clauses.
+Finally, the Clingo tool translates the ASP encoding to SAT to produce ASP models, which we translate back
+to set theory and B using Prolog DCG rules.
+The scheme of the paper has been implemented in SICStus Prolog, as an alternate backend for the ProB validation tool.
+We evaluate the new backend on a series of benchmarks.
+Our paper highlights the usefulness of Prolog, for analysis, inference and transformation rules and ASP as a high-level interface to SAT solving.}
+}
