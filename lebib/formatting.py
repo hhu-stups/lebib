@@ -2,6 +2,7 @@ import re
 from urllib.parse import unquote
 
 PARTS_OF_A_BOOK = {"inproceedings", "incollection"}
+SPRINGER_DOI_PREFIX = "10.1007/"
 
 _SERIES = ["series", "volume", "number", "publisher"]
 _THESIS = ["school", "institution"]
@@ -77,11 +78,12 @@ def pages(entry):
 
 
 def doi_link(entry):
-    if entry.get("doiurl"):
-        return entry["doiurl"]
-    if entry.get("doi"):
-        return "https://doi.org/" + entry["doi"]
-    return None
+    return "https://doi.org/" + entry["doi"] if entry.get("doi") else None
+
+
+def springer_notice(entry, has_pdf):
+    """Springer requires self-archived versions to link to the published version."""
+    return has_pdf and entry.get("doi", "").startswith(SPRINGER_DOI_PREFIX)
 
 
 def link(entry):

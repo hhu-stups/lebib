@@ -31,8 +31,8 @@
         {% if e.abstract %}<details class="lebib-abstract"><summary>Abstract</summary><div class="lebib-abstract-text">{{ e.abstract | replace("\n", br) }}</div></details>{% endif %}
         <details class="lebib-abstract"><summary>BibTeX</summary><div class="lebib-bibtex"><pre class="lebib-abstract-text">{{ e.bibtex | replace("\n", br) }}</pre><button type="button" class="lebib-copy" title="Copy BibTeX" aria-label="Copy BibTeX" onclick="var b = this; navigator.clipboard.writeText(b.previousElementSibling.innerText).then(function () { b.classList.add('lebib-copied'); setTimeout(function () { b.classList.remove('lebib-copied') }, 1500) })">{{ copy_icon }}</button></div></details>
       </div>
-      {% if e.doiurl %}
-      <div class="lebib-notice">The final authenticated version is available online at <a href="{{ e.doiurl }}">{{ e.doiurl }}</a>.</div>
+      {% if e.notice %}
+      <div class="lebib-notice">The final authenticated version is available online at <a href="{{ e.notice }}">{{ e.notice }}</a>.</div>
       {% endif %}
     </li>
     {% endfor %}

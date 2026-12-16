@@ -22,6 +22,7 @@ def render(entries, pdfs, page=False, toc=True):
 
 def _show(entry, pdfs):
     pdf = entry["citekey"] + ".pdf"
+    doi = formatting.doi_link(entry)
     return {
         "citekey": entry["citekey"],
         "label": formatting.label(entry),
@@ -29,9 +30,9 @@ def _show(entry, pdfs):
         "authors": [(name, settings.AUTHOR_URLS.get(name)) for name in entry["author"]],
         "venue": formatting.venue(entry),
         "pdf": f"{settings.PDF_URL}/{pdf}" if pdf in pdfs else None,
-        "doi": formatting.doi_link(entry),
+        "doi": doi,
         "url": formatting.link(entry),
         "abstract": entry["abstract"],
-        "doiurl": entry.get("doiurl"),
+        "notice": doi if formatting.springer_notice(entry, pdf in pdfs) else None,
         "bibtex": entry["bibtex"],
     }

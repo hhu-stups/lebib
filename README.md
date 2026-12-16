@@ -15,9 +15,14 @@ and keyword in [settings.py](lebib/settings.py).
 
 ## BibTeX
 
-All fields are LaTeX, except `url`, `doi` and `doiurl`. Paragraphs of an
-abstract are separated by a blank line. The number of pages of a whole work
-goes into `pagetotal`.
+All fields are LaTeX, except `url` and `doi`. Paragraphs of an abstract are
+separated by a blank line. The number of pages of a whole work goes into
+`pagetotal`.
+
+Springer requires self-archived versions to link to the published version.
+For entries with a Springer DOI (`10.1007/...`) and a PDF on the server, the
+notice "The final authenticated version is available online at ..." is added
+automatically.
 
 ## Styling
 

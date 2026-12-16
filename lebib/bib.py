@@ -8,7 +8,7 @@ from bibtexparser.model import Entry
 from pylatexenc.latex2text import LatexNodes2Text
 
 # As in biblatex, these fields are not LaTeX.
-VERBATIM_FIELDS = {"url", "doiurl", "doi"}
+VERBATIM_FIELDS = {"url", "doi"}
 
 _log = logging.getLogger(__name__)
 _latex = LatexNodes2Text()
