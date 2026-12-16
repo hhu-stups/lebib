@@ -30,7 +30,7 @@ def _show(entry, pdfs):
         "venue": formatting.venue(entry),
         "pdf": f"{settings.PDF_URL}/{pdf}" if pdf in pdfs else None,
         "doi": formatting.doi_link(entry),
-        "url": entry.get("url"),
+        "url": formatting.link(entry),
         "abstract": entry["abstract"],
         "doiurl": entry.get("doiurl"),
         "bibtex": entry["bibtex"],

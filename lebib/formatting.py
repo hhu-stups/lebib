@@ -1,3 +1,6 @@
+import re
+from urllib.parse import unquote
+
 PARTS_OF_A_BOOK = {"inproceedings", "incollection"}
 
 _SERIES = ["series", "volume", "number", "publisher"]
@@ -79,3 +82,16 @@ def doi_link(entry):
     if entry.get("doi"):
         return "https://doi.org/" + entry["doi"]
     return None
+
+
+def link(entry):
+    """The url of the entry, unless it points to the same DOI as doi_link()."""
+    url = entry.get("url")
+    if url and _doi(url) and _doi(url) == _doi(doi_link(entry)):
+        return None
+    return url
+
+
+def _doi(url):
+    match = re.match(r"https?://(?:dx\.)?doi\.org/(.+)", url or "", re.IGNORECASE)
+    return unquote(match[1]).lower() if match else None
